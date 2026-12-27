@@ -163,7 +163,7 @@ impl PPU2 {
       sprites: sprites,
       secondary_oam: secondary,
       sprite_line: SpriteScanline::new(),
-      buffer: box [0; 256 * 240],
+      buffer: Box::new([0; 256 * 240]),
     }
   }
 

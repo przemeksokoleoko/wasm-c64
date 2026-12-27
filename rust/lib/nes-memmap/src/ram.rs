@@ -5,7 +5,7 @@ pub struct RAM {
 impl RAM {
   pub fn new() -> RAM {
     return RAM {
-      ram: box [0; 0x800],
+      ram: Box::new([0; 0x800]),
     };
   }
 

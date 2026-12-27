@@ -1,5 +1,3 @@
-#![feature(box_syntax)]
-
 pub mod apu;
 pub mod controller;
 pub mod mapper;

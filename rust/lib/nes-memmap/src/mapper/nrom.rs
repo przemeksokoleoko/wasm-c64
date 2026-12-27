@@ -11,13 +11,13 @@ pub struct NROM {
 impl NROM {
   pub fn new(config: Config) -> NROM {
     let chr = if config.chr_rom_size == 0 {
-      ChrMem::Ram(box [0; 0x2000])
+      ChrMem::Ram(Box::new([0; 0x2000]))
     } else {
-      ChrMem::Rom(box [0; 0x2000])
+      ChrMem::Rom(Box::new([0; 0x2000]))
     };
     NROM {
-      prg_ram: box [0; 0x2000],
-      prg_rom: box [0; 0x8000],
+      prg_ram: Box::new([0; 0x2000]),
+      prg_rom: Box::new([0; 0x8000]),
       chr_mem: chr,
 
       config: config,

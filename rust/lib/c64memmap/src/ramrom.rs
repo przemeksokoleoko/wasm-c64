@@ -10,12 +10,12 @@ pub struct RamRom {
 impl RamRom {
   pub fn new() -> RamRom {
     return RamRom {
-      ram: box [0; 0x10000],
-      color_ram: box [0; 0x400],
+      ram: Box::new([0; 0x10000]),
+      color_ram: Box::new([0; 0x400]),
 
-      kernal: box [0; 0x2000],
-      char_gen: box [0; 0x1000],
-      basic: box [0; 0x2000],
+      kernal: Box::new([0; 0x2000]),
+      char_gen: Box::new([0; 0x1000]),
+      basic: Box::new([0; 0x2000]),
     };
   }
 

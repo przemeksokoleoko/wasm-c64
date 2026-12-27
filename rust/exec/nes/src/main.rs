@@ -1,4 +1,4 @@
-#![feature(box_syntax)]
+
 
 use glutin::{VirtualKeyCode};
 use gllite;
