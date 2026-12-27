@@ -6,9 +6,9 @@ prebuild:
 	@mkdir -p build
 
 build: prebuild
-	@cd rust/lib/c64 && \
-	$(CARGO) build --release --target wasm32-unknown-unknown --verbose && \
-	cp target/wasm32-unknown-unknown/release/rustc64lib.wasm ../../../build/wasm_c64.wasm
+	@cd rust && \
+	$(CARGO) build --release --manifest-path lib/c64/Cargo.toml --target wasm32-unknown-unknown --verbose && \
+	cp target/wasm32-unknown-unknown/release/rustc64lib.wasm ../build/wasm_c64.wasm
 
 test:
 	@cd rust && $(CARGO) test

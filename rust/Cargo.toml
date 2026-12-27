@@ -1,0 +1,21 @@
+[workspace]
+members = [
+    "lib/c64",
+    "lib/c64memmap",
+    "lib/emu-audio",
+    "lib/emu-shell",
+    "lib/mos6510",
+    "lib/nes-memmap",
+    "lib/vcs-memmap",
+    "exec/c64",
+    "exec/nes",
+    "exec/vcs",
+]
+resolver = "2"
+default-members = [
+    "lib/c64",
+    "lib/c64memmap",
+    "lib/mos6510",
+    "lib/nes-memmap",
+    "lib/vcs-memmap",
+]

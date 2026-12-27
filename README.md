@@ -41,18 +41,14 @@ An experimental Commodore 64 emulator written in Rust and compiled to WebAssembl
 
 ## Known build issues
 
-The repository does not currently provide a root Rust workspace. `make test` runs `cargo test` from `rust/`, where no `Cargo.toml` exists.
-
-The Rust crates also use the removed `box_syntax` feature in files such as `rust/lib/c64memmap/src/ramrom.rs`. Modern Rust installations will require modernization to regular `Box` initialization.
-
 The ROM assets are included in the C64 build, but compatibility with real C64 ROMs and software licensing should be reviewed before redistribution.
 
 ## Recommended next steps
 
-1. **Restore build health**
-   - Add a workspace `Cargo.toml` covering the library and executable crates.
-   - Replace `box_syntax` and the `#![feature(box_syntax)]` declaration with standard Rust `Box`/array initialization.
-   - Make WebAssembly targets, release builds, native builds, and tests reproducible.
+1. **Maintain build health**
+   - Preserve the root `rust/Cargo.toml` workspace and keep `make test` limited to the emulator-core crates.
+   - Keep `box_syntax` out of the Rust sources and use standard `Box`/array initialization.
+   - Continue making WebAssembly targets, release builds, native builds, and tests reproducible.
 
 2. **Make the CPU reliable first**
    - Complete every official 6502/6510 instruction and addressing mode.

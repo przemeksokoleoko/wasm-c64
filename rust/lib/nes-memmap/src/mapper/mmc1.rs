@@ -18,7 +18,7 @@ pub struct MMC1 {
 impl MMC1 {
   pub fn new(config: Config) -> MMC1 {
     let chr = if config.chr_rom_size == 0 {
-      ChrMem::Ram(box [0; 0x2000])
+      ChrMem::Ram(Box::new([0; 0x2000]))
     } else {
       let size = (config.chr_rom_size as usize) * 16 * 1024;
       let mem = Vec::with_capacity(size);
@@ -31,8 +31,8 @@ impl MMC1 {
       register_chr1: 0,
       register_prg: 0,
 
-      prg_ram: box [0; 0x2000],
-      prg_rom: box [0; 0x40000],
+      prg_ram: Box::new([0; 0x2000]),
+      prg_rom: Box::new([0; 0x40000]),
       chr_mem: chr,
 
       config: config,
